@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Touching Life Initiative</title>
+<meta name="description" content="Nigeria's most transparent NGO — every naira tracked, every life changed."/>
+<meta name="theme-color" content="#1A3D2B"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Space+Mono:wght@400;700&display=swap"/>
+<style>
+/* ── TOKENS ── */
+:root {
+  --cr: #F5EFE0; --ww: #FAF7F2; --tc: #C4532A; --tcl: #E8784F;
+  --dg: #1A3D2B; --mg: #2D5A3D; --go: #D4A843; --gl: #F0C96A;
+  --ch: #1C1C1C; --mu: #6B6157; --bd: rgba(28,28,28,0.10);
+  --sh: 0 4px 32px rgba(26,61,43,0.10); --r: 8px; --nh: 68px; --th: 32px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--ww); color: var(--ch); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+button { border: none; background: none; cursor: pointer; font-family: inherit; }
+input, select, textarea { font-family: inherit; }
+
+/* ── PAGE SYSTEM ── */
+.page { display: none; min-height: 100vh; padding-top: calc(var(--nh) + var(--th)); }
+.page.active { display: block; animation: pageIn 0.4s ease both; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* ── NAV ── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000; height: var(--nh);
+  background: rgba(26,61,43,0.97); backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(245,239,224,0.06);
+  display: flex; align-items: center;
+  padding: 0 clamp(1rem, 5vw, 4rem);
+  transition: box-shadow 0.3s;
+}
+.nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.25); }
+.nav-logo { display: flex; align-items: center; gap: 0.7rem; cursor: pointer; flex-shrink: 0; }
+.nav-mark { width: 34px; height: 34px; background: var(--go); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1rem; color: var(--dg); }
+.nav-wordmark { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--cr); line-height: 1.1; }
+.nav-wordmark span { display: block; font-family: 'Space Mono', monospace; font-size: 0.52rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--go); font-weight: 400; margin-top: 1px; }
+.nav-links { display: flex; align-items: center; margin-left: auto; gap: 0; }
+.nav-links a { font-size: 0.76rem; font-weight: 500; letter-spacing: 0.03em; color: rgba(245,239,224,0.6); padding: 0.45rem 0.85rem; border-radius: 4px; transition: all 0.2s; cursor: pointer; display: block; }
+.nav-links a:hover, .nav-links a.act { color: var(--cr); }
+.nav-links a.act { color: var(--go); }
+.nav-cta { background: var(--go) !important; color: var(--dg) !important; padding: 0.45rem 1.1rem !important; border-radius: 100px !important; font-weight: 600 !important; margin-left: 0.5rem; transition: all 0.2s !important; }
+.nav-cta:hover { background: var(--gl) !important; }
+.burger { display: none; flex-direction: column; gap: 4px; padding: 8px; margin-left: 0.75rem; cursor: pointer; }
+.burger span { display: block; width: 20px; height: 1.5px; background: var(--cr); border-radius: 2px; transition: all 0.3s; }
+.mob-menu { display: none; position: fixed; top: var(--nh); left: 0; right: 0; background: var(--dg); z-index: 999; border-top: 1px solid rgba(245,239,224,0.06); padding: 0.5rem 0 1.5rem; flex-direction: column; }
+.mob-menu.open { display: flex; }
+.mob-menu a { padding: 0.85rem 2rem; color: rgba(245,239,224,0.65); font-size: 0.9rem; border-bottom: 1px solid rgba(245,239,224,0.04); cursor: pointer; transition: color 0.2s; }
+.mob-menu a:hover, .mob-menu a.act { color: var(--go); }
+.mob-cta { background: var(--go); color: var(--dg) !important; margin: 1rem 2rem 0; text-align: center; border-radius: 100px; font-weight: 600; border-bottom: none !important; padding: 0.75rem 2rem !important; }
+
+/* ── TICKER ── */
+.ticker { background: var(--tc); padding: 0.65rem 0; overflow: hidden; white-space: nowrap; }
+.ticker-inner { display: inline-flex; gap: 3rem; animation: tick 35s linear infinite; }
+.ticker-item { font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: white; display: inline-flex; align-items: center; gap: 1rem; }
+.ticker-item::after { content: '✦'; opacity: 0.4; }
+@keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── BUTTONS ── */
+.btn { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.75rem 1.6rem; border-radius: 100px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; transition: all 0.25s; cursor: pointer; }
+.btn-primary { background: var(--tc); color: white; }
+.btn-primary:hover { background: var(--tcl); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(196,83,42,0.3); }
+.btn-gold { background: var(--go); color: var(--dg); }
+.btn-gold:hover { background: var(--gl); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,168,67,0.35); }
+.btn-ghost { background: transparent; color: var(--cr); border: 1px solid rgba(245,239,224,0.25); }
+.btn-ghost:hover { border-color: var(--cr); background: rgba(245,239,224,0.07); }
+.btn-outline { background: transparent; color: var(--ch); border: 1.5px solid var(--bd); }
+.btn-outline:hover { border-color: var(--dg); color: var(--dg); }
+.btn-sm { padding: 0.5rem 1.1rem; font-size: 0.68rem; }
+.btn-lg { padding: 0.95rem 2rem; font-size: 0.85rem; }
+
+/* ── SECTION ── */
+.sec { padding: clamp(3.5rem, 7vw, 6rem) clamp(1rem, 5vw, 4rem); }
+.sec-in { max-width: 1080px; margin: 0 auto; }
+.sec-dark { background: var(--dg); }
+.sec-cream { background: var(--cr); }
+.sec-mid { background: #EDE8D6; }
+.eyebrow { font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--tc); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.6rem; }
+.eyebrow::before { content: ''; display: block; width: 1.5rem; height: 1px; background: currentColor; flex-shrink: 0; }
+.eyebrow.gold { color: var(--go); }
+.h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 400; line-height: 1.1; color: var(--ch); margin-bottom: 1.2rem; }
+.h2 em { font-style: italic; color: var(--tc); }
+.h2.light { color: var(--cr); }
+.h2.light em { color: var(--gl); }
+.body-text { font-size: 0.95rem; line-height: 1.75; color: var(--mu); max-width: 580px; }
+.body-text.light { color: rgba(245,239,224,0.6); }
+.divider-gold { width: 60px; height: 2px; background: var(--go); margin: 1.5rem 0; }
+
+/* ── LIVE DOT ── */
+.dot { width: 7px; height: 7px; border-radius: 50%; background: #4CAF50; box-shadow: 0 0 0 0 rgba(76,175,80,.5); animation: pulse 2s infinite; display: inline-block; }
+@keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(76,175,80,.5)} 70%{box-shadow:0 0 0 7px rgba(76,175,80,0)} 100%{box-shadow:0 0 0 0 rgba(76,175,80,0)} }
+
+/* ── REVEAL ── */
+.rev { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.rev.in { opacity: 1; transform: none; }
+
+/* ═══════════ HOME PAGE ═══════════ */
+.hero {
+  min-height: calc(100vh - var(--nh) - var(--th)); display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 3rem clamp(1rem, 5vw, 4rem) 0;
+  background: var(--dg); position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 80% 20%, rgba(212,168,67,0.07), transparent 55%),
+              radial-gradient(ellipse at 10% 80%, rgba(196,83,42,0.05), transparent 50%);
+}
+.hero-in { max-width: 1080px; width: 100%; margin: 0 auto; position: relative; }
+.hero-tag { font-family: 'Space Mono', monospace; font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--go); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.6rem; animation: up .7s .1s both; }
+.hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 7vw, 6rem); font-weight: 300; line-height: 1.02; color: var(--cr); margin-bottom: 1.75rem; animation: up .7s .25s both; letter-spacing: -0.01em; }
+.hero h1 strong { font-weight: 700; }
+.hero h1 em { font-style: italic; color: var(--gl); }
+.hero-sub { font-size: 1rem; color: rgba(245,239,224,.55); max-width: 460px; line-height: 1.75; margin-bottom: 2.25rem; animation: up .7s .4s both; }
+.hero-actions { display: flex; gap: 0.85rem; flex-wrap: wrap; animation: up .7s .55s both; margin-bottom: 3.5rem; }
+@keyframes up { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+
+/* Fund strip */
+.fund-strip {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  background: rgba(245,239,224,.04);
+  border: 1px solid rgba(245,239,224,.09); border-radius: 8px 8px 0 0;
+  animation: up .7s .7s both; position: relative;
+}
+.fund-strip::before { content: 'LIVE FUND TRACKER'; position: absolute; top: -9px; left: 1.5rem; font-family: 'Space Mono', monospace; font-size: 0.52rem; letter-spacing: 0.18em; color: var(--go); background: var(--dg); padding: 0 0.4rem; }
+.fund-block { padding: 1.75rem 1.5rem; border-right: 1px solid rgba(245,239,224,.07); }
+.fund-block:last-child { border-right: none; }
+.fund-lbl { font-family: 'Space Mono', monospace; font-size: 0.54rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(245,239,224,.3); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.45rem; }
+.fund-val { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.6rem, 2.5vw, 2.4rem); font-weight: 700; color: var(--cr); line-height: 1; }
+.fund-val.gold { color: var(--go); }
+.fund-val.grn { color: #81C784; }
+.fund-sub { font-size: 0.68rem; color: rgba(245,239,224,.28); margin-top: 0.3rem; }
+.fund-bar { height: 2px; background: rgba(245,239,224,.07); margin-top: 0.85rem; border-radius: 100px; }
+.fund-bar-fill { height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--go), var(--tc)); width: 0; transition: width 1.5s .8s ease; }
+
+/* Programs grid */
+.prog-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem; margin-top: 2.5rem; }
+.prog-card { border-radius: 8px; overflow: hidden; position: relative; aspect-ratio: 4/3; cursor: pointer; display: block; }
+.prog-bg { position: absolute; inset: 0; transition: transform 0.5s ease; }
+.prog-card:hover .prog-bg { transform: scale(1.06); }
+.prog-ov { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,20,14,.9) 0%, rgba(8,20,14,.1) 60%); }
+.prog-icon { position: absolute; top: 1.25rem; left: 1.25rem; font-size: 1.75rem; }
+.prog-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.25rem; }
+.prog-tag { font-family: 'Space Mono', monospace; font-size: 0.52rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--go); margin-bottom: 0.3rem; }
+.prog-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: white; margin-bottom: 0.2rem; }
+.prog-stat { font-size: 0.72rem; color: rgba(255,255,255,.5); }
+
+/* Impact strip */
+.impact-grid { display: grid; grid-template-columns: repeat(4,1fr); border: 1px solid rgba(245,239,224,.07); border-radius: 8px; overflow: hidden; }
+.impact-block { padding: 2.25rem 1.5rem; border-right: 1px solid rgba(245,239,224,.07); text-align: center; }
+.impact-block:last-child { border-right: none; }
+.impact-ico { font-size: 1.4rem; margin-bottom: 0.75rem; }
+.impact-num { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 700; color: var(--go); line-height: 1; }
+.impact-lbl { font-size: 0.75rem; color: rgba(245,239,224,.38); margin-top: 0.4rem; }
+
+/* Testimonials */
+.testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 2.5rem; }
+.testi-card { background: white; border-radius: 8px; padding: 2rem; border: 1px solid var(--bd); position: relative; }
+.testi-card::before { content:'"'; font-family:'Cormorant Garamond',serif; font-size: 4rem; color: var(--go); opacity: 0.12; position: absolute; top: 0.75rem; left: 1.5rem; line-height: 1; }
+.testi-text { font-size: 0.87rem; line-height: 1.75; color: var(--mu); margin-bottom: 1.5rem; font-style: italic; padding-top: 1rem; }
+.testi-author { display: flex; align-items: center; gap: 0.65rem; }
+.testi-av { width: 36px; height: 36px; border-radius: 50%; background: var(--mg); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+.testi-name { font-weight: 600; font-size: 0.82rem; }
+.testi-role { font-size: 0.68rem; color: var(--mu); }
+
+/* Donate CTA */
+.donate-cta-bar { background: var(--tc); padding: 4rem clamp(1rem,5vw,4rem); position: relative; overflow: hidden; }
+.donate-cta-bar::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 75% 50%, rgba(255,255,255,.04), transparent 60%); }
+.donate-inner { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 2.5rem; align-items: center; position: relative; }
+.donate-h { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 400; color: white; margin-bottom: 0.5rem; }
+.donate-sub { color: rgba(255,255,255,.7); font-size: 0.9rem; margin-bottom: 1.5rem; }
+.amt-pills { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.amt-pill { background: rgba(255,255,255,.14); color: white; border: 1px solid rgba(255,255,255,.25); padding: 0.45rem 1rem; border-radius: 100px; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.amt-pill:hover, .amt-pill.sel { background: white; color: var(--tc); border-color: white; }
+.acct-box { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: 8px; padding: 1.75rem 2rem; color: white; text-align: center; min-width: 240px; }
+.acct-bank { font-family: 'Space Mono', monospace; font-size: 0.55rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: 0.4rem; }
+.acct-num { font-family: 'Space Mono', monospace; font-size: 1.4rem; letter-spacing: 0.1em; margin: 0.4rem 0; cursor: pointer; }
+.acct-name { font-size: 0.82rem; opacity: 0.7; }
+
+/* Tx preview */
+.tx-prev { background: rgba(245,239,224,.04); border: 1px solid rgba(245,239,224,.09); border-radius: 8px; overflow: hidden; }
+.tx-prev-head { display: flex; align-items: center; gap: 0.6rem; padding: 1.1rem 1.5rem; border-bottom: 1px solid rgba(245,239,224,.07); }
+.tx-prev-title { font-family: 'Space Mono', monospace; font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--go); }
+.tx-row-mini { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1.5rem; border-bottom: 1px solid rgba(245,239,224,.05); }
+.tx-row-mini:last-child { border-bottom: none; }
+.tx-sender { font-size: 0.82rem; color: var(--cr); font-weight: 500; }
+.tx-date-mini { font-size: 0.65rem; color: rgba(245,239,224,.3); margin-top: 0.1rem; }
+.tx-amt-mini { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 700; color: #81C784; }
+
+/* ═══════════ ABOUT PAGE ═══════════ */
+.page-hero { min-height: 48vh; display: flex; align-items: flex-end; padding: 2rem clamp(1rem,5vw,4rem) 3.5rem; background: var(--dg); position: relative; overflow: hidden; }
+.page-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 75% 30%, rgba(212,168,67,.06), transparent 55%); }
+.page-hero-in { max-width: 1080px; width: 100%; position: relative; }
+.breadcrumb { display: flex; align-items: center; gap: 0.4rem; font-size: 0.72rem; color: rgba(245,239,224,.35); margin-bottom: 1.25rem; }
+.breadcrumb a { color: rgba(245,239,224,.45); cursor: pointer; transition: color 0.2s; }
+.breadcrumb a:hover { color: var(--go); }
+.breadcrumb span { opacity: 0.35; }
+.page-h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 5.5vw, 5rem); font-weight: 300; line-height: 1.05; color: var(--cr); margin-bottom: 1.25rem; }
+.page-h1 em { font-style: italic; color: var(--gl); }
+.page-sub { font-size: 1rem; color: rgba(245,239,224,.55); max-width: 500px; line-height: 1.7; }
+
+.mission-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 2.5rem; }
+.mission-card { background: white; border-radius: 8px; padding: 2.25rem 1.75rem; border: 1px solid var(--bd); border-top: 3px solid var(--tc); }
+.mission-card:nth-child(2) { border-top-color: var(--dg); }
+.mission-card:nth-child(3) { border-top-color: var(--go); }
+.mission-ico { font-size: 1.75rem; margin-bottom: 1rem; }
+.mission-title { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 600; margin-bottom: 0.5rem; }
+.mission-text { font-size: 0.83rem; line-height: 1.75; color: var(--mu); }
+
+.values-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.75rem; margin-top: 2.5rem; }
+.val-item { display: flex; gap: 1.25rem; }
+.val-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: var(--go); opacity: 0.3; line-height: 1; flex-shrink: 0; width: 2rem; }
+.val-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; margin-bottom: 0.3rem; }
+.val-text { font-size: 0.82rem; line-height: 1.7; color: var(--mu); }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.team-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; margin-top: 2.5rem; }
+.team-card { text-align: center; }
+.team-av { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--dg), var(--mg)); margin: 0 auto 0.85rem; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; border: 3px solid white; box-shadow: 0 4px 16px rgba(26,61,43,.12); }
+.team-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; }
+.team-role { font-size: 0.72rem; color: var(--mu); margin-top: 0.15rem; }
+
+.reg-panel { background: var(--dg); border-radius: 8px; padding: 2.5rem; color: var(--cr); display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+.reg-lbl { font-family: 'Space Mono', monospace; font-size: 0.55rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--go); margin-bottom: 0.3rem; }
+.reg-val { font-size: 0.95rem; font-weight: 500; margin-bottom: 1.1rem; }
+
+/* ═══════════ PROJECTS PAGE ═══════════ */
+.filter-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 2rem 0 0; }
+.filter-btn { padding: 0.4rem 1rem; border-radius: 100px; border: 1.5px solid var(--bd); font-family: 'Space Mono', monospace; font-size: 0.56rem; letter-spacing: 0.11em; text-transform: uppercase; background: white; color: var(--mu); cursor: pointer; transition: all 0.2s; }
+.filter-btn:hover, .filter-btn.on { background: var(--dg); color: var(--cr); border-color: var(--dg); }
+.proj-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.75rem; margin-top: 2rem; }
+.proj-card { background: white; border-radius: 8px; border: 1px solid var(--bd); overflow: hidden; transition: all 0.3s; }
+.proj-card:hover { transform: translateY(-4px); box-shadow: var(--sh); }
+.proj-head { padding: 1.75rem; background: linear-gradient(135deg, var(--dg), var(--mg)); position: relative; }
+.proj-head.edu { background: linear-gradient(135deg,#1A3D2B,#2D5A3D); }
+.proj-head.wat { background: linear-gradient(135deg,#1B4F72,#2471A3); }
+.proj-head.yth { background: linear-gradient(135deg,#6C3483,#9B59B6); }
+.proj-head.hlt { background: linear-gradient(135deg,#784212,#D4AC0D); }
+.proj-head.fod { background: linear-gradient(135deg,#1D6A4A,#1ABC9C); }
+.proj-head.wmn { background: linear-gradient(135deg,#7B241C,#C0392B); }
+.proj-ico { font-size: 2rem; margin-bottom: 0.75rem; }
+.proj-title { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 600; color: white; margin-bottom: 0.25rem; }
+.proj-loc { font-family: 'Space Mono', monospace; font-size: 0.55rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,.45); }
+.proj-status { position: absolute; top: 1rem; right: 1rem; }
+.badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 100px; font-family: 'Space Mono', monospace; font-size: 0.52rem; letter-spacing: 0.09em; text-transform: uppercase; }
+.badge-live { background: rgba(76,175,80,.15); color: #2E7D32; border: 1px solid rgba(76,175,80,.25); }
+.badge-gold { background: rgba(212,168,67,.12); color: #9A7420; border: 1px solid rgba(212,168,67,.2); }
+.badge-terra { background: rgba(196,83,42,.1); color: var(--tc); }
+.proj-body { padding: 1.4rem; }
+.proj-desc { font-size: 0.82rem; line-height: 1.7; color: var(--mu); margin-bottom: 1.1rem; }
+.proj-stats { display: grid; grid-template-columns: repeat(2,1fr); gap: 0.6rem; margin-bottom: 1.1rem; }
+.proj-stat { background: var(--ww); border-radius: 6px; padding: 0.65rem; text-align: center; }
+.proj-stat-n { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; color: var(--dg); }
+.proj-stat-l { font-size: 0.62rem; color: var(--mu); }
+.prog-bar { height: 3px; background: var(--bd); border-radius: 100px; overflow: hidden; }
+.prog-fill { height: 100%; background: linear-gradient(90deg, var(--dg), var(--go)); border-radius: 100px; }
+.prog-labels { display: flex; justify-content: space-between; font-size: 0.64rem; color: var(--mu); margin-top: 0.35rem; }
+
+.feat-card { background: var(--dg); border-radius: 8px; padding: 2.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; color: var(--cr); margin-bottom: 2.5rem; }
+.feat-badge { display: inline-block; background: var(--go); color: var(--dg); font-family: 'Space Mono', monospace; font-size: 0.52rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.2rem 0.65rem; border-radius: 100px; margin-bottom: 0.85rem; }
+.feat-title { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 400; margin-bottom: 0.75rem; }
+.feat-desc { font-size: 0.85rem; line-height: 1.75; color: rgba(245,239,224,.6); margin-bottom: 1.5rem; }
+.feat-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 0.75rem; }
+.feat-stat { background: rgba(245,239,224,.05); border-radius: 6px; padding: 1rem; text-align: center; }
+.feat-stat-n { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 700; color: var(--go); }
+.feat-stat-l { font-size: 0.64rem; color: rgba(245,239,224,.4); margin-top: 0.15rem; }
+
+/* ═══════════ TRANSPARENCY PAGE ═══════════ */
+.fund-dash { background: white; border-radius: 10px; border: 1px solid var(--bd); overflow: hidden; box-shadow: var(--sh); margin-top: 2.5rem; }
+.dash-head { background: var(--dg); padding: 1.5rem 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
+.dash-head-title { font-family: 'Space Mono', monospace; font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--go); display: flex; align-items: center; gap: 0.5rem; }
+.dash-head-upd { font-family: 'Space Mono', monospace; font-size: 0.54rem; color: rgba(245,239,224,.3); }
+.dash-metrics { display: grid; grid-template-columns: repeat(3,1fr); }
+.dash-metric { padding: 2rem 1.75rem; border-right: 1px solid var(--bd); }
+.dash-metric:last-child { border-right: none; }
+.dash-mlbl { font-family: 'Space Mono', monospace; font-size: 0.54rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mu); margin-bottom: 0.65rem; display: flex; align-items: center; gap: 0.4rem; }
+.dash-mval { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3.5vw, 3rem); font-weight: 700; color: var(--dg); line-height: 1; }
+.dash-mval.gold { color: var(--go); }
+.dash-mval.grn { color: #2E7D32; }
+.dash-msub { font-size: 0.75rem; color: var(--mu); margin-top: 0.4rem; }
+.dash-bar { height: 3px; background: var(--bd); border-radius: 100px; margin-top: 0.85rem; overflow: hidden; }
+.dash-bar-fill { height: 100%; border-radius: 100px; width: 0; transition: width 1.5s ease; }
+
+.breakdown { display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--bd); }
+.bk-item { padding: 1.25rem 1.75rem; border-right: 1px solid var(--bd); }
+.bk-item:last-child { border-right: none; }
+.bk-lbl { font-size: 0.75rem; color: var(--mu); margin-bottom: 0.3rem; }
+.bk-val { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; }
+.bk-pct { font-size: 0.68rem; color: var(--mu); }
+.bk-bar { height: 2px; border-radius: 100px; margin-top: 0.4rem; }
+
+/* TX TABLE */
+.tx-panel { background: white; border: 1px solid var(--bd); border-radius: 10px; overflow: hidden; box-shadow: var(--sh); margin-top: 2.5rem; }
+.tx-phead { padding: 1.25rem 1.75rem; border-bottom: 1px solid var(--bd); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
+.tx-pleft { display: flex; align-items: center; gap: 0.6rem; }
+.tx-ptitle { font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ch); }
+.tx-src-badge { font-family: 'Space Mono', monospace; font-size: 0.52rem; letter-spacing: 0.09em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 100px; }
+.tx-src-live { background: rgba(76,175,80,.1); color: #2E7D32; border: 1px solid rgba(76,175,80,.2); }
+.tx-src-demo { background: rgba(212,168,67,.1); color: #9A7420; border: 1px solid rgba(212,168,67,.2); }
+.tx-ref-btn { background: white; border: 1.5px solid var(--bd); color: var(--mu); padding: 0.38rem 0.85rem; border-radius: 6px; font-family: 'Space Mono', monospace; font-size: 0.56rem; letter-spacing: 0.09em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; }
+.tx-ref-btn:hover { border-color: var(--dg); color: var(--dg); }
+.tx-thead { display: grid; grid-template-columns: 140px 1fr 1fr auto; gap: 1rem; padding: 0.65rem 1.75rem; background: var(--ww); border-bottom: 1px solid var(--bd); }
+.tx-thead span { font-family: 'Space Mono', monospace; font-size: 0.5rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--mu); }
+.tx-tbody { max-height: 560px; overflow-y: auto; }
+.tx-tbody::-webkit-scrollbar { width: 3px; }
+.tx-tbody::-webkit-scrollbar-thumb { background: var(--bd); border-radius: 100px; }
+.tx-tr { display: grid; grid-template-columns: 140px 1fr 1fr auto; gap: 1rem; padding: 0.9rem 1.75rem; border-bottom: 1px solid var(--bd); align-items: center; transition: background 0.15s; }
+.tx-tr:hover { background: var(--ww); }
+.tx-tr:last-child { border-bottom: none; }
+.tx-date { font-family: 'Space Mono', monospace; font-size: 0.62rem; color: var(--mu); line-height: 1.5; }
+.tx-snd .snd-name { font-size: 0.85rem; font-weight: 500; color: var(--ch); }
+.tx-snd .snd-narr { font-size: 0.7rem; color: var(--mu); margin-top: 0.1rem; }
+.tx-ref { font-family: 'Space Mono', monospace; font-size: 0.6rem; color: var(--mu); }
+.tx-amt { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; color: #2E7D32; text-align: right; white-space: nowrap; }
+.tx-amt small { font-family: 'Space Mono', monospace; font-size: 0.48rem; color: rgba(46,125,50,.6); display: block; text-align: right; letter-spacing: 0.07em; margin-top: 0.1rem; }
+.tx-pfooter { padding: 1.25rem 1.75rem; border-top: 1px solid var(--bd); background: var(--ww); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+.tx-total-lbl { font-family: 'Space Mono', monospace; font-size: 0.54rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--mu); }
+.tx-total-val { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 700; color: var(--dg); }
+.tx-note { font-size: 0.7rem; color: var(--mu); font-style: italic; }
+.tx-spin { width: 28px; height: 28px; border: 2.5px solid var(--bd); border-top-color: var(--dg); border-radius: 50%; animation: spin .8s linear infinite; margin: 3rem auto 1rem; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.tx-loading-txt { text-align: center; font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mu); }
+
+/* ═══════════ DONATE PAGE ═══════════ */
+.donate-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3.5rem; align-items: start; margin-top: 2.5rem; }
+.donate-panel { background: white; border-radius: 10px; border: 1px solid var(--bd); padding: 2.25rem; box-shadow: var(--sh); }
+.dp-title { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; margin-bottom: 0.4rem; }
+.dp-sub { font-size: 0.82rem; color: var(--mu); margin-bottom: 2rem; }
+.form-lbl { display: block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; color: var(--ch); margin-bottom: 0.4rem; }
+.form-input, .form-select, .form-textarea { width: 100%; padding: 0.8rem 1rem; border-radius: 6px; border: 1.5px solid var(--bd); background: white; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; color: var(--ch); transition: border-color 0.2s; outline: none; margin-bottom: 1.1rem; display: block; }
+.form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--dg); }
+.form-textarea { resize: vertical; min-height: 110px; }
+.amt-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 0.65rem; margin-bottom: 1rem; }
+.amt-opt { border: 2px solid var(--bd); border-radius: 8px; padding: 0.9rem 0.5rem; text-align: center; cursor: pointer; transition: all 0.2s; background: white; }
+.amt-opt:hover { border-color: var(--dg); }
+.amt-opt.sel { border-color: var(--dg); background: var(--dg); color: white; }
+.amt-n { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; }
+.amt-i { font-size: 0.6rem; color: var(--mu); margin-top: 0.2rem; }
+.amt-opt.sel .amt-i { color: rgba(245,239,224,.6); }
+.proj-sel { display: grid; grid-template-columns: repeat(2,1fr); gap: 0.5rem; margin-bottom: 1.25rem; }
+.proj-opt { border: 1.5px solid var(--bd); border-radius: 6px; padding: 0.65rem; cursor: pointer; transition: all 0.2s; font-size: 0.8rem; background: white; text-align: left; }
+.proj-opt:hover { border-color: var(--dg); }
+.proj-opt.sel { border-color: var(--dg); background: rgba(26,61,43,.05); font-weight: 500; }
+.narr-box { background: var(--ww); border-radius: 6px; padding: 1.25rem; margin-bottom: 1.25rem; }
+.narr-box-lbl { font-family: 'Space Mono', monospace; font-size: 0.52rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--mu); margin-bottom: 0.65rem; }
+.narr-box-detail { font-size: 0.84rem; line-height: 2; color: var(--ch); }
+.narr-box-detail strong { color: var(--dg); }
+.acct-highlight { background: var(--dg); border-radius: 10px; padding: 2rem; color: var(--cr); text-align: center; }
+.ah-bank { font-family: 'Space Mono', monospace; font-size: 0.54rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--go); margin-bottom: 0.4rem; }
+.ah-num { font-family: 'Space Mono', monospace; font-size: 1.75rem; letter-spacing: 0.12em; margin: 0.4rem 0; cursor: pointer; }
+.ah-name { font-size: 0.85rem; opacity: 0.65; }
+.copy-btn-small { background: rgba(245,239,224,.1); border: 1px solid rgba(245,239,224,.18); color: var(--cr); padding: 0.45rem 1rem; border-radius: 100px; font-family: 'Space Mono', monospace; font-size: 0.55rem; letter-spacing: 0.09em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; margin-top: 0.85rem; }
+.copy-btn-small:hover { background: var(--go); color: var(--dg); border-color: var(--go); }
+.impact-calc { background: var(--cr); border-radius: 10px; padding: 1.75rem; margin-top: 1.25rem; }
+.ic-title { font-family: 'Space Mono', monospace; font-size: 0.55rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tc); margin-bottom: 1rem; }
+.ic-item { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.65rem; font-size: 0.8rem; color: var(--ch); }
+.proof-card { background: white; border: 1px solid var(--bd); border-radius: 8px; padding: 1.25rem 1.5rem; display: flex; align-items: flex-start; gap: 1rem; margin-top: 1rem; }
+.proof-ico { font-size: 1.4rem; flex-shrink: 0; }
+.proof-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; margin-bottom: 0.2rem; }
+.proof-text { font-size: 0.76rem; color: var(--mu); line-height: 1.6; }
+
+/* ═══════════ GET INVOLVED ═══════════ */
+.ways-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 2.5rem; }
+.way-card { background: white; border-radius: 8px; border: 1px solid var(--bd); overflow: hidden; transition: all 0.3s; }
+.way-card:hover { transform: translateY(-3px); box-shadow: var(--sh); }
+.way-top { padding: 2.25rem 1.75rem 1.75rem; }
+.way-ico { font-size: 2.2rem; margin-bottom: 1rem; }
+.way-title { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 600; margin-bottom: 0.4rem; }
+.way-desc { font-size: 0.82rem; line-height: 1.75; color: var(--mu); }
+.way-bottom { border-top: 1px solid var(--bd); padding: 1.1rem 1.75rem; background: var(--ww); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+.contact-form { background: white; border-radius: 10px; border: 1px solid var(--bd); padding: 2.25rem; box-shadow: var(--sh); }
+.cf-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; margin-bottom: 0.4rem; }
+.cf-sub { font-size: 0.82rem; color: var(--mu); margin-bottom: 1.75rem; }
+
+/* ═══════════ UPDATES PAGE ═══════════ */
+.updates-layout { display: grid; grid-template-columns: 1fr 320px; gap: 3rem; margin-top: 2.5rem; }
+.update-item { display: flex; gap: 1.5rem; padding: 2rem 0; border-bottom: 1px solid var(--bd); }
+.update-item:last-child { border-bottom: none; }
+.upd-date { text-align: center; flex-shrink: 0; width: 55px; }
+.upd-day { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: var(--dg); line-height: 1; }
+.upd-mon { font-family: 'Space Mono', monospace; font-size: 0.5rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--mu); }
+.upd-tag { font-family: 'Space Mono', monospace; font-size: 0.52rem; letter-spacing: 0.11em; text-transform: uppercase; color: var(--tc); margin-bottom: 0.35rem; }
+.upd-title { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 600; margin-bottom: 0.45rem; line-height: 1.25; color: var(--ch); cursor: pointer; }
+.upd-title:hover { color: var(--dg); }
+.upd-excerpt { font-size: 0.82rem; color: var(--mu); line-height: 1.7; margin-bottom: 0.6rem; }
+.upd-meta { font-size: 0.68rem; color: var(--mu); }
+.sidebar-widget { background: white; border-radius: 8px; border: 1px solid var(--bd); padding: 1.6rem; margin-bottom: 1.5rem; }
+.sw-title { font-family: 'Space Mono', monospace; font-size: 0.56rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mu); margin-bottom: 1.1rem; }
+.sw-stat { text-align: center; padding: 0.9rem 0; border-bottom: 1px solid var(--bd); }
+.sw-stat:last-of-type { border-bottom: none; }
+.sw-stat-n { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: var(--dg); }
+.sw-stat-l { font-size: 0.72rem; color: var(--mu); }
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+/* ── FOOTER ── */
+.footer { background: var(--ch); color: var(--cr); padding: 3.5rem clamp(1rem,5vw,4rem) 2rem; }
+.footer-grid { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid rgba(245,239,224,.07); }
+.footer-brand p { font-size: 0.82rem; color: rgba(245,239,224,.45); line-height: 1.7; margin-top: 0.85rem; max-width: 240px; }
+.footer-col h4 { font-family: 'Space Mono', monospace; font-size: 0.56rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--go); margin-bottom: 1.1rem; }
+.footer-col a { display: block; font-size: 0.82rem; color: rgba(245,239,224,.45); margin-bottom: 0.5rem; transition: color 0.2s; cursor: pointer; }
+.footer-col a:hover { color: var(--cr); }
+.footer-bottom { max-width: 1080px; margin: 2rem auto 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
+.footer-bottom p { font-size: 0.72rem; color: rgba(245,239,224,.28); }
+
+/* ── TOAST ── */
+.toast { position: fixed; bottom: 2rem; right: 2rem; z-index: 9999; background: var(--dg); color: var(--cr); padding: 1rem 1.5rem; border-radius: 8px; border-left: 3px solid var(--go); font-size: 0.84rem; max-width: 300px; box-shadow: var(--sh); transform: translateY(120px); opacity: 0; transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .nav-links{display:none} .burger{display:flex}
+  .fund-strip{grid-template-columns:1fr} .fund-block{border-right:none;border-bottom:1px solid rgba(245,239,224,.07);padding:1.25rem 1.5rem}
+  .prog-grid,.proj-grid,.ways-grid,.mission-cards,.values-grid,.team-grid{grid-template-columns:repeat(2,1fr)}
+  .two-col{display:grid;grid-template-columns:1fr !important}
+  .testi-grid,.impact-grid,.donate-layout,.contact-grid,.updates-layout,.feat-card,.reg-panel,.breakdown,.dash-metrics{grid-template-columns:1fr}
+  .dash-metric,.bk-item{border-right:none;border-bottom:1px solid var(--bd)}
+  .impact-block{border-right:none;border-bottom:1px solid rgba(245,239,224,.07)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .donate-inner{grid-template-columns:1fr}
+  .tx-thead,.tx-tr{grid-template-columns:100px 1fr auto}
+  .tx-ref{display:none}
+}
+@media(max-width:560px){
+  .prog-grid,.proj-grid,.ways-grid,.mission-cards,.team-grid,.proj-sel,.amt-grid{grid-template-columns:1fr}
+  .values-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .feat-card{grid-template-columns:1fr}
+  .tx-thead,.tx-tr{grid-template-columns:1fr auto}
+  .tx-date{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav">
+  <div class="nav-logo" onclick="go('home')">
+    <div class="nav-mark">TL</div>
+    <div class="nav-wordmark">Touching Life<span>Initiative</span></div>
+  </div>
+  <div class="nav-links">
+    <a onclick="go('home')" data-page="home">Home</a>
+    <a onclick="go('about')" data-page="about">About</a>
+    <a onclick="go('projects')" data-page="projects">Projects</a>
+    <a onclick="go('updates')" data-page="updates">Updates</a>
+    <a onclick="go('transparency')" data-page="transparency">Transparency</a>
+    <a onclick="go('involved')" data-page="involved">Get Involved</a>
+    <a onclick="go('donate')" data-page="donate" class="nav-cta">Donate</a>
+  </div>
+  <div class="burger" id="burgerBtn"><span></span><span></span><span></span></div>
+</nav>
+<div class="mob-menu" id="mobMenu">
+  <a onclick="go('home')">Home</a>
+  <a onclick="go('about')">About Us</a>
+  <a onclick="go('projects')">Projects</a>
+  <a onclick="go('updates')">Updates</a>
+  <a onclick="go('transparency')">Transparency</a>
+  <a onclick="go('involved')">Get Involved</a>
+  <a onclick="go('donate')" class="mob-cta">Donate Now</a>
+</div>
+
+<!-- TICKER -->
+<div class="ticker" style="position:fixed;top:var(--nh);left:0;right:0;z-index:999">
+  <div class="ticker-inner">
+    <span class="ticker-item">Education for All</span><span class="ticker-item">Clean Water Access</span><span class="ticker-item">Youth Empowerment</span><span class="ticker-item">Community Health</span><span class="ticker-item">Zero Hunger</span><span class="ticker-item">Women Empowerment</span><span class="ticker-item">Every Naira Tracked</span><span class="ticker-item">12,500+ Lives Touched</span>
+    <span class="ticker-item">Education for All</span><span class="ticker-item">Clean Water Access</span><span class="ticker-item">Youth Empowerment</span><span class="ticker-item">Community Health</span><span class="ticker-item">Zero Hunger</span><span class="ticker-item">Women Empowerment</span><span class="ticker-item">Every Naira Tracked</span><span class="ticker-item">12,500+ Lives Touched</span>
+  </div>
+</div>
+
+<!-- ═══════════════ HOME ═══════════════ -->
+<div class="page active" id="page-home">
+
+  <div class="hero">
+    <div class="hero-in">
+      <div class="hero-tag"><div class="dot"></div> Nigeria's Most Transparent NGO</div>
+      <h1>Every naira.<br><em>Every life.</em><br><strong>Documented.</strong></h1>
+      <p class="hero-sub">We transform underserved Nigerian communities through education, clean water, youth empowerment, and healthcare — with full, live financial transparency.</p>
+      <div class="hero-actions">
+        <button class="btn btn-gold btn-lg" onclick="go('projects')">See Our Projects →</button>
+        <button class="btn btn-ghost btn-lg" onclick="go('transparency')">Live Fund Tracker</button>
+      </div>
+
+      <div class="fund-strip">
+        <div class="fund-block">
+          <div class="fund-lbl"><div class="dot"></div> Total Raised</div>
+          <div class="fund-val gold" id="hRaised">₦85M</div>
+          <div class="fund-sub">Since inception</div>
+          <div class="fund-bar"><div class="fund-bar-fill" id="hBar"></div></div>
+        </div>
+        <div class="fund-block">
+          <div class="fund-lbl">Deployed to Projects</div>
+          <div class="fund-val" id="hDeployed">₦38.2M</div>
+          <div class="fund-sub">Across 18 projects</div>
+        </div>
+        <div class="fund-block">
+          <div class="fund-lbl">Available Balance</div>
+          <div class="fund-val grn" id="hBalance">₦46.8M</div>
+          <div class="fund-sub">In Providus Bank — verified</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Programs -->
+  <section class="sec sec-cream">
+    <div class="sec-in">
+      <div class="rev">
+        <div class="eyebrow">What We Do</div>
+        <div class="h2">Six pillars.<br>One <em>mission.</em></div>
+      </div>
+      <div class="prog-grid" style="margin-top:2.5rem">
+        <div class="prog-card rev" onclick="go('projects')" style="cursor:pointer">
+          <div class="prog-bg" style="background:linear-gradient(135deg,#1A3D2B,#2D5A3D)"></div>
+          <div class="prog-ov"></div>
+          <div class="prog-icon">🎓</div>
+          <div class="prog-info"><div class="prog-tag">Pillar 01</div><div class="prog-name">Education</div><div class="prog-stat">4,200 students supported</div></div>
+        </div>
+        <div class="prog-card rev" onclick="go('projects')" style="cursor:pointer">
+          <div class="prog-bg" style="background:linear-gradient(135deg,#1B4F72,#2471A3)"></div>
+          <div class="prog-ov"></div>
+          <div class="prog-icon">💧</div>
+          <div class="prog-info"><div class="prog-tag">Pillar 02</div><div class="prog-name">Clean Water</div><div class="prog-stat">8 boreholes drilled</div></div>
+        </div>
+        <div class="prog-card rev" onclick="go('projects')" style="cursor:pointer">
+          <div class="prog-bg" style="background:linear-gradient(135deg,#6C3483,#9B59B6)"></div>
+          <div class="prog-ov"></div>
+          <div class="prog-icon">⚡</div>
+          <div class="prog-info"><div class="prog-tag">Pillar 03</div><div class="prog-name">Youth Empowerment</div><div class="prog-stat">800+ youth trained</div></div>
+        </div>
+        <div class="prog-card rev" onclick="go('projects')" style="cursor:pointer">
+          <div class="prog-bg" style="background:linear-gradient(135deg,#784212,#D4AC0D)"></div>
+          <div class="prog-ov"></div>
+          <div class="prog-icon">❤️</div>
+          <div class="prog-info"><div class="prog-tag">Pillar 04</div><div class="prog-name">Healthcare</div><div class="prog-stat">3,200 patients reached</div></div>
+        </div>
+        <div class="prog-card rev" onclick="go('projects')" style="cursor:pointer">
+          <div class="prog-bg" style="background:linear-gradient(135deg,#1D6A4A,#1ABC9C)"></div>
+          <div class="prog-ov"></div>
+          <div class="prog-icon">🌾</div>
+          <div class="prog-info"><div class="prog-tag">Pillar 05</div><div class="prog-name">Zero Hunger</div><div class="prog-stat">2,000 families fed</div></div>
+        </div>
+        <div class="prog-card rev" onclick="go('projects')" style="cursor:pointer">
+          <div class="prog-bg" style="background:linear-gradient(135deg,#7B241C,#C0392B)"></div>
+          <div class="prog-ov"></div>
+          <div class="prog-icon">👩‍💼</div>
+          <div class="prog-info"><div class="prog-tag">Pillar 06</div><div class="prog-name">Women Empowerment</div><div class="prog-stat">450 women upskilled</div></div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2.5rem"><button class="btn btn-outline" onclick="go('projects')">View All Projects →</button></div>
+    </div>
+  </section>
+
+  <!-- Impact -->
+  <section class="sec sec-dark">
+    <div class="sec-in">
+      <div class="rev" style="text-align:center;margin-bottom:2.5rem">
+        <div class="eyebrow gold" style="justify-content:center">By The Numbers</div>
+        <div class="h2 light" style="text-align:center">The impact <em>so far.</em></div>
+      </div>
+      <div class="impact-grid rev">
+        <div class="impact-block"><div class="impact-ico">🎓</div><div class="impact-num">4,200</div><div class="impact-lbl">Students Supported</div></div>
+        <div class="impact-block"><div class="impact-ico">💧</div><div class="impact-num">12,500+</div><div class="impact-lbl">Lives Touched</div></div>
+        <div class="impact-block"><div class="impact-ico">🏗️</div><div class="impact-num">18</div><div class="impact-lbl">Active Projects</div></div>
+        <div class="impact-block"><div class="impact-ico">🤝</div><div class="impact-num">1,247</div><div class="impact-lbl">Generous Donors</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="sec">
+    <div class="sec-in">
+      <div class="rev">
+        <div class="eyebrow">Stories</div>
+        <div class="h2">Voices from the<br>lives we've <em>touched.</em></div>
+      </div>
+      <div class="testi-grid" style="margin-top:2.5rem">
+        <div class="testi-card rev">
+          <p class="testi-text">My daughter now goes to school with books, a uniform, and lunch. Before Touching Life, we couldn't afford even one of those. They changed everything.</p>
+          <div class="testi-author"><div class="testi-av">👩</div><div><div class="testi-name">Ngozi Adaeze</div><div class="testi-role">Mother of three, Enugu State</div></div></div>
+        </div>
+        <div class="testi-card rev">
+          <p class="testi-text">Our village walked 4km for water every day. The borehole Touching Life drilled changed the entire community. Children's health improved immediately.</p>
+          <div class="testi-author"><div class="testi-av">👨</div><div><div class="testi-name">Chief Emeka Obi</div><div class="testi-role">Community Leader, Delta State</div></div></div>
+        </div>
+        <div class="testi-card rev">
+          <p class="testi-text">The vocational training gave me the skills to start my own tailoring business. I now have three employees. I was jobless for two years before the programme.</p>
+          <div class="testi-author"><div class="testi-av">👩</div><div><div class="testi-name">Fatima Usman</div><div class="testi-role">Youth Programme Graduate, Abuja</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transparency teaser -->
+  <section class="sec sec-dark">
+    <div class="sec-in">
+      <div class="two-col" style="gap:3.5rem;align-items:center">
+        <div class="rev">
+          <div class="eyebrow gold">Radical Transparency</div>
+          <div class="h2 light">We don't just talk<br><em>accountability.</em></div>
+          <p class="body-text light" style="margin-bottom:2rem">Every naira entering our Providus Bank account appears on this website within minutes. No filtering. No curation. Just proof.</p>
+          <button class="btn btn-gold" onclick="go('transparency')">See Live Transactions →</button>
+        </div>
+        <div class="rev">
+          <div class="tx-prev">
+            <div class="tx-prev-head"><div class="dot"></div><div class="tx-prev-title">Recent Incoming Transfers</div></div>
+            <div id="homeTxPreview"><div style="padding:2.5rem 1.5rem;text-align:center;color:rgba(245,239,224,.3);font-size:0.78rem">Loading transactions...</div></div>
+            <div style="padding:1rem 1.5rem;border-top:1px solid rgba(245,239,224,.07);text-align:center"><button onclick="go('transparency')" style="font-family:'Space Mono',monospace;font-size:0.56rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--go);background:none;border:none;cursor:pointer">View All Transactions →</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Donate CTA -->
+  <div class="donate-cta-bar">
+    <div class="donate-inner">
+      <div class="rev">
+        <div class="donate-h">Be the reason someone's life changes today.</div>
+        <p class="donate-sub">Every naira you send appears on our live tracker. Your generosity is 100% visible, 100% accountable.</p>
+        <div class="amt-pills">
+          <button class="amt-pill" onclick="go('donate')">₦1,000</button>
+          <button class="amt-pill" onclick="go('donate')">₦5,000</button>
+          <button class="amt-pill" onclick="go('donate')">₦10,000</button>
+          <button class="amt-pill" onclick="go('donate')">₦50,000</button>
+          <button class="amt-pill" onclick="go('donate')">Custom →</button>
+        </div>
+      </div>
+      <div class="rev">
+        <div class="acct-box">
+          <div class="acct-bank">Providus Bank · Verified</div>
+          <div class="acct-num" id="homeAcctNum" onclick="copyAcct()" title="Click to copy">0000000000</div>
+          <div class="acct-name">Touching Life Initiative</div>
+          <div style="margin-top:1.25rem"><button class="btn btn-gold" style="width:100%;justify-content:center" onclick="go('donate')">Donate Now →</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-home"></div>
+</div>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<div class="page" id="page-about">
+  <div class="page-hero">
+    <div class="page-hero-in">
+      <div class="breadcrumb"><a onclick="go('home')">Home</a><span>/</span> About Us</div>
+      <div class="page-h1">Born from the belief<br>that trust is <em>earned.</em></div>
+      <p class="page-sub">We started Touching Life because Nigerian communities deserve an NGO they can actually verify — not just trust blindly.</p>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="sec-in">
+      <div class="rev"><div class="eyebrow">Foundation</div><div class="h2">What we <em>stand for.</em></div></div>
+      <div class="mission-cards">
+        <div class="mission-card rev"><div class="mission-ico">🎯</div><div class="mission-title">Our Mission</div><p class="mission-text">To transform underserved Nigerian communities through targeted interventions in education, clean water, health, youth empowerment, food security, and women's rights — with zero tolerance for financial opacity.</p></div>
+        <div class="mission-card rev"><div class="mission-ico">🔭</div><div class="mission-title">Our Vision</div><p class="mission-text">A Nigeria where every community has access to education, clean water, and economic opportunity — and where every citizen can verify exactly how their donation is being used.</p></div>
+        <div class="mission-card rev"><div class="mission-ico">📜</div><div class="mission-title">Our Mandate</div><p class="mission-text">To operate as the gold standard of NGO transparency in Africa. Every financial transaction is publicly visible. Every project is documented. Every impact is measurable.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-cream">
+    <div class="sec-in">
+      <div class="two-col">
+        <div class="rev">
+          <div class="eyebrow">How We Started</div>
+          <div class="h2">The moment that<br><em>changed everything.</em></div>
+          <p class="body-text" style="margin-bottom:1.25rem">Touching Life Initiative was founded after witnessing first-hand the disconnect between well-funded Nigerian NGOs and the communities they claimed to serve. Millions raised. Lives barely changed. Zero accountability.</p>
+          <div class="divider-gold"></div>
+          <p class="body-text" style="margin-bottom:2rem">We asked one question: <em>what if an NGO showed every single transaction to the public?</em> The answer became Touching Life — where your donation is traceable from arrival to impact.</p>
+          <button class="btn btn-primary" onclick="go('transparency')">See Our Financials →</button>
+        </div>
+        <div class="rev">
+          <div style="background:var(--dg);border-radius:8px;padding:2.5rem;color:var(--cr)">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-style:italic;line-height:1.65;color:rgba(245,239,224,.85);margin-bottom:2rem">"We didn't just want to do good. We wanted to prove it — with numbers, receipts, and the courage to be completely open."</div>
+            <div style="display:flex;align-items:center;gap:0.75rem;padding-top:1.5rem;border-top:1px solid rgba(245,239,224,.1)">
+              <div style="width:44px;height:44px;border-radius:50%;background:var(--go);display:flex;align-items:center;justify-content:center;font-size:1.2rem">👤</div>
+              <div><div style="font-weight:600;font-size:0.88rem">The Founding Team</div><div style="font-size:0.72rem;opacity:0.4;margin-top:0.15rem">Touching Life Initiative, 2023</div></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid rgba(245,239,224,.1)">
+              <div><div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--go)">2023</div><div style="font-size:0.72rem;opacity:0.4">Year Founded</div></div>
+              <div><div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--go)">CAC</div><div style="font-size:0.72rem;opacity:0.4">Registered NGO</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-in">
+      <div class="rev"><div class="eyebrow">Core Values</div><div class="h2">The principles that guide<br>every <em>decision.</em></div></div>
+      <div class="values-grid">
+        <div class="val-item rev"><div class="val-num">01</div><div><div class="val-title">Radical Transparency</div><p class="val-text">Every naira is publicly visible. Our bank statements are on our website. Our project spending is itemised. No hidden accounts. No unreported expenditures.</p></div></div>
+        <div class="val-item rev"><div class="val-num">02</div><div><div class="val-title">Community First</div><p class="val-text">We don't decide what communities need — we ask them. Every project begins with a community needs assessment. We serve, we don't impose.</p></div></div>
+        <div class="val-item rev"><div class="val-num">03</div><div><div class="val-title">Zero Wastage</div><p class="val-text">Admin costs are kept to an absolute minimum. The maximum possible percentage of every donation reaches the intended beneficiary directly.</p></div></div>
+        <div class="val-item rev"><div class="val-num">04</div><div><div class="val-title">Measurable Impact</div><p class="val-text">We celebrate outcomes, not activity. Every project has defined success metrics and is evaluated independently after completion.</p></div></div>
+        <div class="val-item rev"><div class="val-num">05</div><div><div class="val-title">Long-term Thinking</div><p class="val-text">Quick fixes don't change lives. We invest in sustainable solutions — boreholes not water bottles; schools not one-time supplies; skills not handouts.</p></div></div>
+        <div class="val-item rev"><div class="val-num">06</div><div><div class="val-title">Donor Respect</div><p class="val-text">Your money is sacred. Every donor deserves to know exactly what happened to every naira they gave. We build that trust, one transaction at a time.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-mid">
+    <div class="sec-in">
+      <div class="rev"><div class="eyebrow">Legal Standing</div><div class="h2">Fully registered.<br><em>Fully accountable.</em></div></div>
+      <div class="reg-panel rev" style="margin-top:2rem">
+        <div>
+          <div class="reg-lbl">Organisation Name</div><div class="reg-val">Touching Life Initiative</div>
+          <div class="reg-lbl">CAC RC Number</div><div class="reg-val">NG-NGO-XXXXXX</div>
+          <div class="reg-lbl">Year of Registration</div><div class="reg-val">2023</div>
+          <div class="reg-lbl">Organisation Type</div><div class="reg-val">Incorporated Trustee / NGO</div>
+        </div>
+        <div>
+          <div class="reg-lbl">Bank Name</div><div class="reg-val">Providus Bank</div>
+          <div class="reg-lbl">Account Number</div><div class="reg-val" style="font-family:'Space Mono',monospace;letter-spacing:0.1em" id="aboutAcct">0000000000</div>
+          <div class="reg-lbl">Account Name</div><div class="reg-val">Touching Life Initiative</div>
+          <div style="margin-top:1.5rem"><button class="btn btn-gold" onclick="go('transparency')">View Financial Records →</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="footer-about"></div>
+</div>
+
+<!-- ═══════════════ PROJECTS ═══════════════ -->
+<div class="page" id="page-projects">
+  <div class="page-hero">
+    <div class="page-hero-in">
+      <div class="breadcrumb"><a onclick="go('home')">Home</a><span>/</span> Projects</div>
+      <div class="page-h1">18 projects.<br><em>Thousands</em> of lives.</div>
+      <p class="page-sub">From solar-powered boreholes to vocational training — every project fully documented, every naira accounted for.</p>
+    </div>
+  </div>
+  <section class="sec">
+    <div class="sec-in">
+      <!-- Featured -->
+      <div class="rev">
+        <div class="eyebrow">Featured Project</div>
+        <div class="feat-card">
+          <div>
+            <div class="feat-badge">⭐ Most Recent</div>
+            <div class="feat-title">Solar Borehole Initiative — Anambra State</div>
+            <p class="feat-desc">8 communities in Anambra State previously walked up to 4km daily for unsafe water. We drilled and installed solar-powered boreholes in each, providing clean water access to 3,200 people permanently.</p>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.5rem">
+              <span class="badge badge-live">● Completed 2024</span>
+              <span class="badge badge-gold">Clean Water</span>
+              <span class="badge" style="background:rgba(26,61,43,.1);color:var(--dg)">Anambra State</span>
+            </div>
+            <button class="btn btn-gold btn-sm" onclick="go('transparency')">View Project Finances →</button>
+          </div>
+          <div>
+            <div class="feat-stats">
+              <div class="feat-stat"><div class="feat-stat-n">8</div><div class="feat-stat-l">Boreholes Drilled</div></div>
+              <div class="feat-stat"><div class="feat-stat-n">3,200</div><div class="feat-stat-l">People Served</div></div>
+              <div class="feat-stat"><div class="feat-stat-n">₦12M</div><div class="feat-stat-l">Total Cost</div></div>
+            </div>
+            <div style="margin-top:1.25rem;background:rgba(245,239,224,.05);border-radius:6px;padding:1.25rem">
+              <div style="font-size:0.72rem;color:rgba(245,239,224,.4);margin-bottom:0.5rem">Budget Utilisation</div>
+              <div class="prog-bar"><div class="prog-fill" style="width:94%"></div></div>
+              <div class="prog-labels" style="color:rgba(245,239,224,.35)"><span>₦11.3M spent</span><span>94%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter -->
+      <div class="rev">
+        <div class="eyebrow">All Projects</div>
+        <div class="h2">Filter by <em>programme.</em></div>
+        <div class="filter-bar">
+          <button class="filter-btn on" onclick="filterProj('all',this)">All Projects</button>
+          <button class="filter-btn" onclick="filterProj('edu',this)">🎓 Education</button>
+          <button class="filter-btn" onclick="filterProj('wat',this)">💧 Clean Water</button>
+          <button class="filter-btn" onclick="filterProj('yth',this)">⚡ Youth</button>
+          <button class="filter-btn" onclick="filterProj('hlt',this)">❤️ Health</button>
+          <button class="filter-btn" onclick="filterProj('fod',this)">🌾 Food</button>
+          <button class="filter-btn" onclick="filterProj('wmn',this)">👩 Women</button>
+        </div>
+      </div>
+
+      <div class="proj-grid" id="projGrid">
+        <div class="proj-card rev" data-cat="edu">
+          <div class="proj-head edu"><span class="proj-status"><span class="badge badge-live">● Active</span></span><div class="proj-ico">🎓</div><div class="proj-title">Scholar Support Programme</div><div class="proj-loc">📍 Lagos, Enugu, Delta</div></div>
+          <div class="proj-body"><p class="proj-desc">Full scholarship support — tuition, uniforms, books, and meals — for students in underserved public schools.</p><div class="proj-stats"><div class="proj-stat"><div class="proj-stat-n">4,200</div><div class="proj-stat-l">Students</div></div><div class="proj-stat"><div class="proj-stat-n">₦18.5M</div><div class="proj-stat-l">Disbursed</div></div></div><div class="prog-bar"><div class="prog-fill" style="width:75%"></div></div><div class="prog-labels"><span>Phase 3 of 4</span><span>75%</span></div></div>
+        </div>
+        <div class="proj-card rev" data-cat="wat">
+          <div class="proj-head wat"><span class="proj-status"><span class="badge badge-live">● Completed</span></span><div class="proj-ico">💧</div><div class="proj-title">Solar Borehole Initiative</div><div class="proj-loc">📍 Anambra, Imo</div></div>
+          <div class="proj-body"><p class="proj-desc">Solar-powered boreholes in 8 communities providing clean permanent water access for 3,200 residents.</p><div class="proj-stats"><div class="proj-stat"><div class="proj-stat-n">8</div><div class="proj-stat-l">Boreholes</div></div><div class="proj-stat"><div class="proj-stat-n">3,200</div><div class="proj-stat-l">Beneficiaries</div></div></div><div class="prog-bar"><div class="prog-fill" style="width:100%"></div></div><div class="prog-labels"><span>Completed</span><span>100%</span></div></div>
+        </div>
+        <div class="proj-card rev" data-cat="yth">
+          <div class="proj-head yth"><span class="proj-status"><span class="badge badge-live">● Active</span></span><div class="proj-ico">⚡</div><div class="proj-title">Youth Vocational Hub</div><div class="proj-loc">📍 Abuja, Kano, Lagos</div></div>
+          <div class="proj-body"><p class="proj-desc">Free 3-month skill acquisition training in tailoring, welding, tech, and agriculture for unemployed youth 18–30.</p><div class="proj-stats"><div class="proj-stat"><div class="proj-stat-n">800+</div><div class="proj-stat-l">Trained</div></div><div class="proj-stat"><div class="proj-stat-n">78%</div><div class="proj-stat-l">Got Jobs</div></div></div><div class="prog-bar"><div class="prog-fill" style="width:60%"></div></div><div class="prog-labels"><span>Cohort 3</span><span>60%</span></div></div>
+        </div>
+        <div class="proj-card rev" data-cat="hlt">
+          <div class="proj-head hlt"><span class="proj-status"><span class="badge badge-gold">● Ongoing</span></span><div class="proj-ico">❤️</div><div class="proj-title">Community Health Outreach</div><div class="proj-loc">📍 Rivers, Cross River</div></div>
+          <div class="proj-body"><p class="proj-desc">Monthly free medical camps offering consultations, medications, and referrals for communities without primary healthcare.</p><div class="proj-stats"><div class="proj-stat"><div class="proj-stat-n">3,200</div><div class="proj-stat-l">Patients</div></div><div class="proj-stat"><div class="proj-stat-n">24</div><div class="proj-stat-l">Camps</div></div></div><div class="prog-bar"><div class="prog-fill" style="width:80%"></div></div><div class="prog-labels"><span>Year 2</span><span>80%</span></div></div>
+        </div>
+        <div class="proj-card rev" data-cat="fod">
+          <div class="proj-head fod"><span class="proj-status"><span class="badge badge-live">● Seasonal</span></span><div class="proj-ico">🌾</div><div class="proj-title">Zero Hunger Drive</div><div class="proj-loc">📍 Benue, Plateau</div></div>
+          <div class="proj-body"><p class="proj-desc">Monthly food distribution to 2,000 vulnerable families including elderly, widows, and families with disabled members.</p><div class="proj-stats"><div class="proj-stat"><div class="proj-stat-n">2,000</div><div class="proj-stat-l">Families Fed</div></div><div class="proj-stat"><div class="proj-stat-n">12</div><div class="proj-stat-l">Distributions</div></div></div><div class="prog-bar"><div class="prog-fill" style="width:50%"></div></div><div class="prog-labels"><span>Mid-cycle</span><span>50%</span></div></div>
+        </div>
+        <div class="proj-card rev" data-cat="wmn">
+          <div class="proj-head wmn"><span class="proj-status"><span class="badge badge-live">● Active</span></span><div class="proj-ico">👩‍💼</div><div class="proj-title">Women's Empowerment Centre</div><div class="proj-loc">📍 Kaduna, Oyo</div></div>
+          <div class="proj-body"><p class="proj-desc">Business training, micro-financing support, and mentorship for women starting or scaling income-generating businesses.</p><div class="proj-stats"><div class="proj-stat"><div class="proj-stat-n">450</div><div class="proj-stat-l">Women</div></div><div class="proj-stat"><div class="proj-stat-n">₦4.2M</div><div class="proj-stat-l">Micro-loans</div></div></div><div class="prog-bar"><div class="prog-fill" style="width:45%"></div></div><div class="prog-labels"><span>Phase 1</span><span>45%</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec sec-dark" style="text-align:center">
+    <div class="sec-in"><div class="rev"><div class="eyebrow gold" style="justify-content:center">Support A Project</div><div class="h2 light" style="text-align:center">Pick a cause.<br><em>Change a life.</em></div><p class="body-text light" style="margin:0 auto 2rem">Every naira you donate is traceable and appears on our live dashboard within minutes.</p><button class="btn btn-gold btn-lg" onclick="go('donate')">Donate to a Project →</button></div></div>
+  </section>
+  <div id="footer-projects"></div>
+</div>
+
+<!-- ═══════════════ TRANSPARENCY ═══════════════ -->
+<div class="page" id="page-transparency">
+  <div class="page-hero">
+    <div class="page-hero-in">
+      <div class="breadcrumb"><a onclick="go('home')">Home</a><span>/</span> Financial Transparency</div>
+      <div style="display:flex;align-items:center;gap:0.6rem;font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--go);margin-bottom:1.25rem"><div class="dot"></div> Live Data</div>
+      <div class="page-h1">Every naira.<br><em>Public.</em> Always.</div>
+      <p class="page-sub">Real-time financial data pulled directly from our Providus Bank account. No curation. No delay. Just proof.</p>
+    </div>
+  </div>
+  <section class="sec">
+    <div class="sec-in">
+      <div class="rev"><div class="eyebrow">Fund Status</div><div class="h2">Live fund <em>dashboard.</em></div></div>
+      <div class="fund-dash rev">
+        <div class="dash-head">
+          <div class="dash-head-title"><div class="dot"></div> Touching Life — Providus Bank Account</div>
+          <div class="dash-head-upd" id="dashUpd">Loading...</div>
+        </div>
+        <div class="dash-metrics">
+          <div class="dash-metric"><div class="dash-mlbl">📥 Total Raised</div><div class="dash-mval gold" id="dRaised">—</div><div class="dash-msub" id="dDonors">Loading...</div><div class="dash-bar"><div class="dash-bar-fill" id="dBar1" style="background:var(--go)"></div></div></div>
+          <div class="dash-metric"><div class="dash-mlbl">🏗️ Deployed to Projects</div><div class="dash-mval" id="dDeployed">—</div><div class="dash-msub" id="dProjects">Loading...</div><div class="dash-bar"><div class="dash-bar-fill" id="dBar2" style="background:var(--tc)"></div></div></div>
+          <div class="dash-metric"><div class="dash-mlbl">💰 Available Balance</div><div class="dash-mval grn" id="dBalance">—</div><div class="dash-msub">In Providus Bank — verified</div><div class="dash-bar"><div class="dash-bar-fill" id="dBar3" style="background:#2E7D32"></div></div></div>
+        </div>
+        <div class="breakdown">
+          <div class="bk-item"><div class="bk-lbl">Education Spend</div><div class="bk-val" id="bEdu">—</div><div class="bk-pct" id="bEduPct">48% of deployed</div><div class="bk-bar" style="background:linear-gradient(90deg,var(--dg),var(--mg));width:48%"></div></div>
+          <div class="bk-item"><div class="bk-lbl">Water Projects</div><div class="bk-val" id="bWater">—</div><div class="bk-pct" id="bWaterPct">32% of deployed</div><div class="bk-bar" style="background:linear-gradient(90deg,#1B4F72,#2471A3);width:32%"></div></div>
+          <div class="bk-item"><div class="bk-lbl">Admin & Operations</div><div class="bk-val" id="bAdmin">—</div><div class="bk-pct">8% of total raised</div><div class="bk-bar" style="background:var(--bd);width:8%"></div></div>
+        </div>
+      </div>
+
+      <!-- TX TABLE -->
+      <div style="margin-top:3rem" class="rev">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem">
+          <div><div class="eyebrow">Bank Feed</div><div class="h2" style="margin-bottom:0">Last 20 <em>incoming</em> transfers.</div></div>
+          <div style="display:flex;align-items:center;gap:0.65rem">
+            <span class="tx-src-badge tx-src-demo" id="txBadge">DEMO</span>
+            <button class="tx-ref-btn" onclick="loadTx()">↻ Refresh</button>
+          </div>
+        </div>
+        <div class="tx-panel">
+          <div class="tx-thead"><span>Date & Time</span><span>Sender / Narration</span><span>Reference</span><span style="text-align:right">Amount</span></div>
+          <div class="tx-tbody" id="txBody"><div style="padding:3rem 0"><div class="tx-spin"></div><div class="tx-loading-txt">Fetching from Providus Bank...</div></div></div>
+          <div class="tx-pfooter"><div><div class="tx-total-lbl">Total shown (last 20 incoming)</div><div class="tx-note">Names masked for donor privacy</div></div><div style="text-align:right"><div class="tx-total-lbl">Sum</div><div class="tx-total-val" id="txTotal">—</div></div></div>
+        </div>
+      </div>
+
+      <!-- Account details -->
+      <div class="rev" style="margin-top:2.5rem">
+        <div class="two-col" style="background:var(--cr);border-radius:8px;padding:2.25rem;gap:2.5rem;align-items:center">
+          <div><div class="eyebrow">Bank Account</div><div class="h2" style="font-size:1.8rem;margin-bottom:0.75rem">Verified donation<br><em>account details.</em></div><p class="body-text">We operate one donation account, publicly listed. We will never ask for payment to any other account.</p></div>
+          <div style="background:var(--dg);border-radius:8px;padding:2rem;color:var(--cr);text-align:center">
+            <div style="font-family:'Space Mono',monospace;font-size:0.54rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--go);margin-bottom:0.4rem">Providus Bank</div>
+            <div style="font-family:'Space Mono',monospace;font-size:1.7rem;letter-spacing:0.12em;margin:0.5rem 0;cursor:pointer" id="txAcct" onclick="copyAcctTx()">0000000000</div>
+            <div style="font-size:0.85rem;opacity:0.65">Touching Life Initiative</div>
+            <button class="copy-btn-small" onclick="copyAcctTx()">📋 Copy Account Number</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-mid">
+    <div class="sec-in">
+      <div class="rev"><div class="eyebrow">Our Commitments</div><div class="h2">What we <em>promise</em> you.</div></div>
+      <div class="mission-cards" style="margin-top:2rem">
+        <div class="mission-card rev" style="border-top-color:var(--dg)"><div class="mission-ico">🏦</div><div class="mission-title">Live Bank Feed</div><p class="mission-text">Our Providus Bank account is connected to this website. Every incoming transfer appears here — unfiltered, unedited, in real time.</p></div>
+        <div class="mission-card rev" style="border-top-color:var(--go)"><div class="mission-ico">📊</div><div class="mission-title">Project-Level Accounting</div><p class="mission-text">Every naira is assigned to a project. See how much was budgeted, how much was spent, and the outcome — for every single initiative.</p></div>
+        <div class="mission-card rev" style="border-top-color:var(--tc)"><div class="mission-ico">🔒</div><div class="mission-title">Single Account Policy</div><p class="mission-text">We operate one donation account, publicly listed. We will never ask you to pay elsewhere. If you see otherwise, it is fraud.</p></div>
+      </div>
+    </div>
+  </section>
+  <div id="footer-transparency"></div>
+</div>
+
+<!-- ═══════════════ DONATE ═══════════════ -->
+<div class="page" id="page-donate">
+  <div class="page-hero">
+    <div class="page-hero-in">
+      <div class="breadcrumb"><a onclick="go('home')">Home</a><span>/</span> Donate</div>
+      <div class="page-h1">Give with full<br><em>confidence.</em></div>
+      <p class="page-sub">Your donation is publicly tracked from the moment it arrives. No black boxes. No surprises.</p>
+    </div>
+  </div>
+  <section class="sec">
+    <div class="sec-in">
+      <div class="donate-layout">
+        <div>
+          <div class="donate-panel rev">
+            <div class="dp-title">Choose your impact</div>
+            <p class="dp-sub">Select an amount and a project, then transfer to our Providus Bank account.</p>
+            <label class="form-lbl">Donation Amount</label>
+            <div class="amt-grid" id="donateAmtGrid">
+              <div class="amt-opt sel" onclick="selAmt(this,'1000')"><div class="amt-n">₦1,000</div><div class="amt-i">School supplies for 1 child</div></div>
+              <div class="amt-opt" onclick="selAmt(this,'5000')"><div class="amt-n">₦5,000</div><div class="amt-i">Feed a family a week</div></div>
+              <div class="amt-opt" onclick="selAmt(this,'10000')"><div class="amt-n">₦10,000</div><div class="amt-i">1 month school support</div></div>
+              <div class="amt-opt" onclick="selAmt(this,'25000')"><div class="amt-n">₦25,000</div><div class="amt-i">Medical camp support</div></div>
+              <div class="amt-opt" onclick="selAmt(this,'50000')"><div class="amt-n">₦50,000</div><div class="amt-i">Borehole contribution</div></div>
+              <div class="amt-opt" onclick="selAmt(this,'100000')"><div class="amt-n">₦100,000</div><div class="amt-i">Fund vocational training</div></div>
+            </div>
+            <div style="text-align:center;color:var(--mu);font-size:0.78rem;margin:0.6rem 0;position:relative"><span style="position:relative;z-index:1;background:white;padding:0 0.75rem">or enter custom amount</span><div style="position:absolute;top:50%;left:0;right:0;height:1px;background:var(--bd)"></div></div>
+            <input type="number" class="form-input" id="customAmt" placeholder="Enter amount in Naira" oninput="handleCustom(this)"/>
+            <label class="form-lbl">Direct to a Project</label>
+            <div class="proj-sel" id="projSel">
+              <button class="proj-opt sel" onclick="selProj(this,'general')">🌍 General Fund</button>
+              <button class="proj-opt" onclick="selProj(this,'education')">🎓 Education</button>
+              <button class="proj-opt" onclick="selProj(this,'water')">💧 Clean Water</button>
+              <button class="proj-opt" onclick="selProj(this,'youth')">⚡ Youth</button>
+              <button class="proj-opt" onclick="selProj(this,'health')">❤️ Healthcare</button>
+              <button class="proj-opt" onclick="selProj(this,'food')">🌾 Food Security</button>
+            </div>
+            <label class="form-lbl">Your Name (optional)</label>
+            <input type="text" class="form-input" id="donorNameInput" placeholder="Will appear in our live tracker" oninput="updateNarr()"/>
+            <div class="narr-box">
+              <div class="narr-box-lbl">Transfer Details Preview</div>
+              <div class="narr-box-detail">
+                <strong>Bank:</strong> Providus Bank<br>
+                <strong>Account:</strong> <span id="donateAcctDisplay" style="font-family:'Space Mono',monospace">0000000000</span><br>
+                <strong>Name:</strong> Touching Life Initiative<br>
+                <strong>Narration:</strong> <span id="narrPreview" style="color:var(--tc)">Donation — General Fund</span>
+              </div>
+            </div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="go('transparency')">After payment → Verify on Tracker ✓</button>
+          </div>
+        </div>
+        <div>
+          <div class="acct-highlight rev">
+            <div class="ah-bank">Providus Bank · Verified Account</div>
+            <div class="ah-num" id="donateAcctSide" onclick="copyDonate()">0000000000</div>
+            <div class="ah-name">Touching Life Initiative</div>
+            <button class="copy-btn-small" onclick="copyDonate()">📋 Copy Account Number</button>
+          </div>
+          <div class="impact-calc rev">
+            <div class="ic-title">Your ₦<span id="selAmtLabel">1,000</span> can...</div>
+            <div id="impactItems">
+              <div class="ic-item">📚 Buy <strong>school supplies</strong> for 1 child</div>
+              <div class="ic-item">🥘 Provide <strong>3 nutritious meals</strong></div>
+              <div class="ic-item">💊 Cover <strong>basic medication</strong> for one person</div>
+            </div>
+          </div>
+          <div class="proof-card rev"><div class="proof-ico">📡</div><div><div class="proof-title">Your transfer appears live</div><p class="proof-text">Every incoming transfer shows on our transparency dashboard within minutes of arrival.</p></div></div>
+          <div class="proof-card rev"><div class="proof-ico">🔒</div><div><div class="proof-title">One verified account only</div><p class="proof-text">We will never ask you to pay to any other account. This is the only official Touching Life account.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="footer-donate"></div>
+</div>
+
+<!-- ═══════════════ GET INVOLVED ═══════════════ -->
+<div class="page" id="page-involved">
+  <div class="page-hero">
+    <div class="page-hero-in">
+      <div class="breadcrumb"><a onclick="go('home')">Home</a><span>/</span> Get Involved</div>
+      <div class="page-h1">There's a role<br>for <em>everyone.</em></div>
+      <p class="page-sub">Money isn't the only way to create impact. Volunteer your time, skills, or network.</p>
+    </div>
+  </div>
+  <section class="sec">
+    <div class="sec-in">
+      <div class="rev"><div class="eyebrow">Ways to Help</div><div class="h2">How you can <em>contribute.</em></div></div>
+      <div class="ways-grid">
+        <div class="way-card rev"><div class="way-top"><div class="way-ico">💰</div><div class="way-title">Donate</div><p class="way-desc">The most direct way to create change. Every donation — no matter the size — is publicly tracked on our live transparency dashboard.</p></div><div class="way-bottom"><button class="btn btn-gold btn-sm" onclick="go('donate')">Donate Now →</button></div></div>
+        <div class="way-card rev"><div class="way-top"><div class="way-ico">🙌</div><div class="way-title">Volunteer</div><p class="way-desc">Join us on the ground at project sites, events, and outreach. We need educators, healthcare workers, engineers, and community organisers.</p></div><div class="way-bottom"><button class="btn btn-outline btn-sm" onclick="document.getElementById('contactSection').scrollIntoView({behavior:'smooth'})">Apply →</button></div></div>
+        <div class="way-card rev"><div class="way-top"><div class="way-ico">🏢</div><div class="way-title">Corporate Partnership</div><p class="way-desc">Align your CSR with a fully transparent Nigerian NGO. We offer co-branded project sponsorship and impact reporting.</p></div><div class="way-bottom"><button class="btn btn-outline btn-sm" onclick="document.getElementById('contactSection').scrollIntoView({behavior:'smooth'})">Partner →</button></div></div>
+        <div class="way-card rev"><div class="way-top"><div class="way-ico">📣</div><div class="way-title">Spread the Word</div><p class="way-desc">Share our work on social media. Tag us. Tell one person about Touching Life. Awareness is the gateway to impact.</p></div><div class="way-bottom"><button class="btn btn-outline btn-sm" onclick="shareNow()">Share →</button></div></div>
+        <div class="way-card rev"><div class="way-top"><div class="way-ico">🧑‍💻</div><div class="way-title">Pro Bono Skills</div><p class="way-desc">Are you a lawyer, accountant, developer, or healthcare professional? Donate your expertise to support our operations.</p></div><div class="way-bottom"><button class="btn btn-outline btn-sm" onclick="document.getElementById('contactSection').scrollIntoView({behavior:'smooth'})">Offer Skills →</button></div></div>
+        <div class="way-card rev"><div class="way-top"><div class="way-ico">📦</div><div class="way-title">Donate Materials</div><p class="way-desc">Books, school supplies, medical equipment, food items — in-kind donations are just as valuable as cash.</p></div><div class="way-bottom"><button class="btn btn-outline btn-sm" onclick="document.getElementById('contactSection').scrollIntoView({behavior:'smooth'})">Arrange →</button></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec sec-cream" id="contactSection">
+    <div class="sec-in">
+      <div class="contact-grid">
+        <div class="rev">
+          <div class="eyebrow">Get In Touch</div>
+          <div class="h2">Ready to make<br><em>a difference?</em></div>
+          <p class="body-text" style="margin-bottom:2rem">Fill this form and our team will reach out within 48 hours.</p>
+          <div style="display:flex;flex-direction:column;gap:1rem">
+            <div style="display:flex;gap:0.85rem;align-items:center"><span style="font-size:1.2rem">📧</span><div><div style="font-weight:600;font-size:0.85rem">Email Us</div><a href="mailto:hello@touchinglife.ng" style="font-size:0.8rem;color:var(--tc)">hello@touchinglife.ng</a></div></div>
+            <div style="display:flex;gap:0.85rem;align-items:center"><span style="font-size:1.2rem">📞</span><div><div style="font-weight:600;font-size:0.85rem">Call Us</div><a href="tel:+2348000000000" style="font-size:0.8rem;color:var(--tc)">+234 800 000 0000</a></div></div>
+            <div style="display:flex;gap:0.85rem;align-items:center"><span style="font-size:1.2rem">📍</span><div><div style="font-weight:600;font-size:0.85rem">Location</div><span style="font-size:0.8rem;color:var(--mu)">Lagos, Nigeria</span></div></div>
+          </div>
+        </div>
+        <div class="contact-form rev">
+          <div class="cf-title">Send us a message</div>
+          <p class="cf-sub">Whether volunteering, partnering, or donating — we'll reply within 48 hours.</p>
+          <label class="form-lbl">Full Name *</label>
+          <input type="text" class="form-input" id="inv-name" placeholder="Your full name"/>
+          <label class="form-lbl">Email Address *</label>
+          <input type="email" class="form-input" id="inv-email" placeholder="your@email.com"/>
+          <label class="form-lbl">I want to...</label>
+          <select class="form-select" id="inv-intent">
+            <option>Volunteer at a project</option>
+            <option>Corporate partnership / CSR</option>
+            <option>Offer pro bono skills</option>
+            <option>Donate materials</option>
+            <option>Something else</option>
+          </select>
+          <label class="form-lbl">Message</label>
+          <textarea class="form-textarea" id="inv-msg" placeholder="Tell us how you'd like to help..."></textarea>
+          <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="submitInvolved()">Send Message →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="footer-involved"></div>
+</div>
+
+<!-- ═══════════════ UPDATES ═══════════════ -->
+<div class="page" id="page-updates">
+  <div class="page-hero">
+    <div class="page-hero-in">
+      <div class="breadcrumb"><a onclick="go('home')">Home</a><span>/</span> Updates</div>
+      <div class="page-h1">News, stories,<br>and <em>milestones.</em></div>
+      <p class="page-sub">Stay updated on every project, every breakthrough, and every life we touch.</p>
+    </div>
+  </div>
+  <section class="sec">
+    <div class="sec-in">
+      <div class="updates-layout">
+        <div>
+          <div class="rev"><div class="eyebrow">Recent Updates</div><div class="h2">What's <em>happening.</em></div></div>
+          <div class="update-item rev"><div class="upd-date"><div class="upd-day">08</div><div class="upd-mon">Mar 2025</div></div><div><div class="upd-tag">💧 Clean Water</div><div class="upd-title">Solar borehole #8 commissioned in Imo State — 400 more residents now have clean water</div><p class="upd-excerpt">Our eighth solar-powered borehole was officially commissioned in Oguta, Imo State. The project serves ~400 residents who previously walked over 3km for water daily.</p><div class="upd-meta">Touching Life Team · 3 min read</div></div></div>
+          <div class="update-item rev"><div class="upd-date"><div class="upd-day">22</div><div class="upd-mon">Feb 2025</div></div><div><div class="upd-tag">🎓 Education</div><div class="upd-title">825 new students enrolled in Scholar Support Programme for 2025</div><p class="upd-excerpt">825 additional students enrolled in our scholarship programme for the 2025 academic year across Lagos, Enugu, and Delta States, bringing our total to over 4,200.</p><div class="upd-meta">Programmes Team · 4 min read</div></div></div>
+          <div class="update-item rev"><div class="upd-date"><div class="upd-day">10</div><div class="upd-mon">Feb 2025</div></div><div><div class="upd-tag">📊 Transparency</div><div class="upd-title">Q4 2024 Financial Report: ₦22.8M raised, ₦18.5M deployed — full breakdown published</div><p class="upd-excerpt">In Q4 2024, Touching Life raised ₦22.8M from 412 donors. ₦18.5M was deployed across active projects. Admin costs were 6.2% of total raised. Every figure is verifiable on our transparency page.</p><div class="upd-meta">Finance Team · 5 min read</div></div></div>
+          <div class="update-item rev"><div class="upd-date"><div class="upd-day">18</div><div class="upd-mon">Jan 2025</div></div><div><div class="upd-tag">⚡ Youth</div><div class="upd-title">Cohort 3 of Youth Vocational Hub begins — 180 young Nigerians enrolled</div><p class="upd-excerpt">180 young Nigerians aged 18–30 are enrolled in our 3-month intensive skill acquisition programme across tailoring, welding, digital skills, and agribusiness.</p><div class="upd-meta">Programmes Team · 3 min read</div></div></div>
+          <div class="update-item rev"><div class="upd-date"><div class="upd-day">05</div><div class="upd-mon">Jan 2025</div></div><div><div class="upd-tag">👩 Women</div><div class="upd-title">50 women receive micro-loans totalling ₦2.1M through Women's Empowerment Centre</div><p class="upd-excerpt">We disbursed ₦2.1M in micro-loans to 50 women entrepreneurs in Kaduna and Oyo States. Repayment rate from previous cohorts stands at 94%.</p><div class="upd-meta">Field Team · 3 min read</div></div></div>
+        </div>
+        <div>
+          <div class="sidebar-widget rev">
+            <div class="sw-title">📬 Newsletter</div>
+            <p style="font-size:0.8rem;color:var(--mu);line-height:1.65;margin-bottom:1rem">Get monthly project updates and impact stories in your inbox.</p>
+            <input type="email" class="form-input" id="nlEmail" placeholder="your@email.com" style="margin-bottom:0.65rem"/>
+            <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center" onclick="subscribeNl()">Subscribe →</button>
+          </div>
+          <div class="sidebar-widget rev">
+            <div class="sw-title">📊 Live Numbers</div>
+            <div class="sw-stat"><div class="sw-stat-n" id="updRaised">₦85M+</div><div class="sw-stat-l">Total Raised</div></div>
+            <div class="sw-stat"><div class="sw-stat-n">18</div><div class="sw-stat-l">Active Projects</div></div>
+            <div class="sw-stat"><div class="sw-stat-n">12,500+</div><div class="sw-stat-l">Lives Touched</div></div>
+            <div style="margin-top:1.1rem"><button class="btn btn-outline btn-sm" style="width:100%;justify-content:center" onclick="go('transparency')">View Dashboard →</button></div>
+          </div>
+          <div class="sidebar-widget rev" style="background:var(--dg);border:none">
+            <div style="color:var(--go);font-family:'Space Mono',monospace;font-size:0.54rem;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:0.65rem">Support Our Work</div>
+            <p style="font-size:0.8rem;color:rgba(245,239,224,.6);line-height:1.65;margin-bottom:1.1rem">Every update is made possible by donors like you.</p>
+            <button class="btn btn-gold btn-sm" style="width:100%;justify-content:center" onclick="go('donate')">Donate Now →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="footer-updates"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER TEMPLATE -->
+<template id="footerTpl">
+<footer class="footer">
+  <div class="footer-grid">
+    <div><div style="display:flex;align-items:center;gap:0.6rem"><div class="nav-mark">TL</div><div class="nav-wordmark">Touching Life<span>Initiative</span></div></div><p style="font-size:0.8rem;color:rgba(245,239,224,.4);line-height:1.7;margin-top:0.85rem;max-width:230px">A registered Nigerian NGO transforming communities with radical financial transparency.</p></div>
+    <div><h4 style="font-family:'Space Mono',monospace;font-size:0.54rem;letter-spacing:0.17em;text-transform:uppercase;color:var(--go);margin-bottom:1rem">Navigate</h4><a onclick="go('home')" style="display:block;font-size:0.8rem;color:rgba(245,239,224,.42);margin-bottom:0.45rem;cursor:pointer;transition:color .2s">Home</a><a onclick="go('about')" style="display:block;font-size:0.8rem;color:rgba(245,239,224,.42);margin-bottom:0.45rem;cursor:pointer">About Us</a><a onclick="go('projects')" style="display:block;font-size:0.8rem;color:rgba(245,239,224,.42);margin-bottom:0.45rem;cursor:pointer">Our Projects</a><a onclick="go('updates')" style="display:block;font-size:0.8rem;color:rgba(245,239,224,.42);cursor:pointer">Updates</a></div>
+    <div><h4 style="font-family:'Space Mono',monospace;font-size:0.54rem;letter-spacing:0.17em;text-transform:uppercase;color:var(--go);margin-bottom:1rem">Engage</h4><a onclick="go('transparency')" style="display:block;font-size:0.8rem;color:rgba(245,239,224,.42);margin-bottom:0.45rem;cursor:pointer">Transparency</a><a onclick="go('involved')" style="display:block;font-size:0.8rem;color:rgba(245,239,224,.42);margin-bottom:0.45rem;cursor:pointer">Get Involved</a><a onclick="go('donate')" style="display:block;font-size:0.8rem;color:rgba(245,239,224,.42);cursor:pointer">Donate</a></div>
+    <div><h4 style="font-family:'Space Mono',monospace;font-size:0.54rem;letter-spacing:0.17em;text-transform:uppercase;color:var(--go);margin-bottom:1rem">Contact</h4><a href="mailto:hello@touchinglife.ng" style="display:block;font-size:0.8rem;color:rgba(245,239,224,.42);margin-bottom:0.45rem">hello@touchinglife.ng</a><a href="tel:+2348000000000" style="display:block;font-size:0.8rem;color:rgba(245,239,224,.42);margin-bottom:0.45rem">+234 800 000 0000</a><div style="margin-top:0.75rem"><span style="background:rgba(212,168,67,.12);color:var(--go);font-family:'Space Mono',monospace;font-size:0.5rem;letter-spacing:0.09em;text-transform:uppercase;padding:0.2rem 0.55rem;border-radius:100px;border:1px solid rgba(212,168,67,.2)">CAC Registered NGO</span></div></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 Touching Life Initiative. All rights reserved.</p><p style="font-family:'Space Mono',monospace;font-size:0.54rem;color:rgba(245,239,224,.18);letter-spacing:0.08em">RC: NG-NGO-XXXXXX · PROVIDUS BANK: 0000000000</p></div>
+</footer>
+</template>
+
+<script>
+// ── ROUTER ──
+const PAGES = ['home','about','projects','transparency','donate','involved','updates'];
+let current = 'home';
+
+function go(page) {
+  if (!PAGES.includes(page)) page = 'home';
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('[data-page]').forEach(a => a.classList.toggle('act', a.dataset.page === page));
+  document.querySelectorAll('.mob-menu a').forEach(a => {
+    const pg = a.getAttribute('onclick')?.match(/go\('(\w+)'\)/)?.[1];
+    a.classList.toggle('act', pg === page);
+  });
+  current = page;
+  window.scrollTo(0,0);
+  history.pushState({page}, '', '#'+page);
+  closeMob();
+  initReveal();
+  if (page === 'home') { loadFunds(); loadTxPreview(); }
+  if (page === 'transparency') { loadDash(); loadTx(); }
+  if (page === 'donate') { loadDonateAcct(); }
+  if (page === 'updates') { loadUpdSidebar(); }
+  if (page === 'about') { loadAboutAcct(); }
+}
+
+window.addEventListener('popstate', e => { if (e.state?.page) go(e.state.page); });
+window.addEventListener('hashchange', () => {
+  const pg = location.hash.slice(1);
+  if (PAGES.includes(pg)) go(pg);
+});
+
+// ── NAV ──
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 40);
+});
+document.getElementById('burgerBtn').addEventListener('click', () => {
+  document.getElementById('mobMenu').classList.toggle('open');
+});
+function closeMob() { document.getElementById('mobMenu').classList.remove('open'); }
+
+// ── FOOTER INJECTION ──
+function injectFooters() {
+  const tpl = document.getElementById('footerTpl');
+  PAGES.forEach(p => {
+    const el = document.getElementById('footer-'+p);
+    if (el) el.innerHTML = tpl.innerHTML;
+  });
+}
+
+// ── SCROLL REVEAL ──
+function initReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('in'), i * 70); obs.unobserve(e.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('#page-'+current+' .rev:not(.in)').forEach(el => obs.observe(el));
+}
+
+// ── TOAST ──
+let toastT;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => el.classList.remove('show'), 4000);
+}
+
+// ── FORMAT ──
+function fmtNaira(n) {
+  if (n >= 1e9) return '₦'+(n/1e9).toFixed(1)+'B';
+  if (n >= 1e6) return '₦'+(n/1e6).toFixed(1)+'M';
+  return '₦'+Math.round(n).toLocaleString();
+}
+function fmtDate(d) {
+  return new Date(d).toLocaleDateString('en-NG',{day:'2-digit',month:'short',year:'numeric'});
+}
+function fmtTime(d) {
+  return new Date(d).toLocaleTimeString('en-NG',{hour:'2-digit',minute:'2-digit'});
+}
+
+// ── FUND DATA ──
+let fundData = null;
+async function loadFunds() {
+  try {
+    const r = await fetch('/api/funds');
+    fundData = await r.json();
+    const d = fundData;
+    document.getElementById('hRaised').textContent = fmtNaira(d.totalRaised);
+    document.getElementById('hDeployed').textContent = fmtNaira(d.totalDeployed);
+    document.getElementById('hBalance').textContent = fmtNaira(d.availableBalance);
+    if (d.accountNumber) document.getElementById('homeAcctNum').textContent = d.accountNumber;
+    setTimeout(() => {
+      const bar = document.getElementById('hBar');
+      if (bar) bar.style.width = Math.min((d.totalRaised/d.goalAmount)*100, 100)+'%';
+    }, 600);
+  } catch(e) {
+    setTimeout(() => { const b = document.getElementById('hBar'); if(b) b.style.width='57%'; }, 600);
+  }
+}
+
+async function loadDash() {
+  try {
+    if (!fundData) { const r = await fetch('/api/funds'); fundData = await r.json(); }
+    const d = fundData;
+    const setTxt = (id, v) => { const el = document.getElementById(id); if(el) el.textContent = v; };
+    setTxt('dRaised', fmtNaira(d.totalRaised));
+    setTxt('dDeployed', fmtNaira(d.totalDeployed));
+    setTxt('dBalance', fmtNaira(d.availableBalance));
+    setTxt('dDonors', `${(d.donorCount||1247).toLocaleString()} donors · Goal: ${fmtNaira(d.goalAmount)}`);
+    setTxt('dProjects', `Across ${d.projectCount||18} active projects`);
+    setTxt('dashUpd', 'Updated: '+new Date().toLocaleTimeString('en-NG'));
+    const t = d.totalRaised, dep = d.totalDeployed, bal = d.availableBalance, goal = d.goalAmount;
+    setTxt('bEdu', fmtNaira(dep*0.48)); setTxt('bWater', fmtNaira(dep*0.32)); setTxt('bAdmin', fmtNaira(t*0.08));
+    if (d.accountNumber) { setTxt('txAcct', d.accountNumber); }
+    setTimeout(() => {
+      const set = (id, w) => { const el = document.getElementById(id); if(el) el.style.width = w+'%'; };
+      set('dBar1', Math.min((t/goal)*100,100));
+      set('dBar2', Math.min((dep/t)*100,100));
+      set('dBar3', Math.min((bal/t)*100,100));
+    }, 400);
+  } catch(e) { const el = document.getElementById('dashUpd'); if(el) el.textContent = 'Using cached data'; }
+}
+
+function loadAboutAcct() {
+  if (fundData?.accountNumber) {
+    const el = document.getElementById('aboutAcct');
+    if (el) el.textContent = fundData.accountNumber;
+  }
+}
+
+function loadDonateAcct() {
+  const acct = fundData?.accountNumber || '0000000000';
+  ['donateAcctDisplay','donateAcctSide'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = acct;
+  });
+}
+
+function loadUpdSidebar() {
+  if (fundData?.totalRaised) {
+    const el = document.getElementById('updRaised');
+    if (el) el.textContent = '₦'+(fundData.totalRaised/1000000).toFixed(0)+'M+';
+  }
+}
+
+// ── TRANSACTIONS ──
+async function loadTxPreview() {
+  const el = document.getElementById('homeTxPreview');
+  if (!el) return;
+  try {
+    const r = await fetch('/api/transactions');
+    const d = await r.json();
+    const txs = (d.transactions||[]).slice(0,4);
+    if (!txs.length) return;
+    el.innerHTML = txs.map(tx => `
+      <div class="tx-row-mini">
+        <div><div class="tx-sender">💚 ${tx.sender||'Anonymous'}</div><div class="tx-date-mini">${fmtDate(tx.date)}</div></div>
+        <div class="tx-amt-mini">+₦${Number(tx.amount||0).toLocaleString()}</div>
+      </div>`).join('');
+  } catch(e) {}
+}
+
+async function loadTx() {
+  const body = document.getElementById('txBody');
+  const badge = document.getElementById('txBadge');
+  const totalEl = document.getElementById('txTotal');
+  if (!body) return;
+  body.innerHTML = '<div style="padding:3rem 0"><div class="tx-spin"></div><div class="tx-loading-txt">Fetching from Providus Bank...</div></div>';
+  try {
+    const r = await fetch('/api/transactions');
+    const d = await r.json();
+    const txs = d.transactions||[];
+    if (badge) {
+      badge.textContent = d.source==='live' ? '🟢 LIVE' : 'DEMO';
+      badge.className = 'tx-src-badge '+(d.source==='live'?'tx-src-live':'tx-src-demo');
+    }
+    if (!txs.length) { body.innerHTML='<div style="padding:3rem;text-align:center;color:var(--mu);font-size:0.85rem">No transactions found.</div>'; return; }
+    const sum = txs.reduce((a,t) => a+(t.amount||0), 0);
+    if (totalEl) totalEl.textContent = '₦'+sum.toLocaleString();
+    body.innerHTML = txs.map(tx => `
+      <div class="tx-tr">
+        <div class="tx-date">${fmtDate(tx.date)}<br>${fmtTime(tx.date)}</div>
+        <div class="tx-snd"><div class="snd-name">💚 ${tx.sender||'Anonymous'}</div><div class="snd-narr">${tx.narration||'Donation'}</div></div>
+        <div class="tx-ref">${tx.reference||'—'}</div>
+        <div class="tx-amt">+₦${Number(tx.amount||0).toLocaleString()}<small>CREDIT</small></div>
+      </div>`).join('');
+  } catch(e) {
+    body.innerHTML='<div style="padding:3rem;text-align:center;color:var(--mu);font-size:0.85rem">Failed to load. Please refresh.</div>';
+  }
+}
+
+// ── COPY ──
+function copyAcct() {
+  const n = document.getElementById('homeAcctNum')?.textContent;
+  if (n) navigator.clipboard.writeText(n).then(() => toast('✅ Account number copied!'));
+}
+function copyAcctTx() {
+  const n = document.getElementById('txAcct')?.textContent;
+  if (n) navigator.clipboard.writeText(n).then(() => toast('✅ Account number copied!'));
+}
+function copyDonate() {
+  const n = document.getElementById('donateAcctSide')?.textContent;
+  if (n) navigator.clipboard.writeText(n).then(() => toast('✅ Account number copied!'));
+}
+
+// ── DONATE LOGIC ──
+let selAmt_ = '1000', selProj_ = 'general';
+const impactMap = {
+  '1000':['📚 School supplies for 1 child','🥘 3 nutritious meals for a family','💊 Basic medication for one person'],
+  '5000':['📖 A full term of school books','🍱 Feed a family for a week','🩺 Fund a medical consultation'],
+  '10000':['🎒 Complete school kit for 2 students','🌾 Monthly food parcel for a family','💉 Vaccinations for 5 children'],
+  '25000':['🏫 Sponsor a student for one month','💧 Contribute to a borehole','👩‍⚕️ Medical camp for 10 people'],
+  '50000':['🎓 Full semester scholarship','⚡ Vocational training for one youth','🏗️ Major borehole contribution'],
+  '100000':['👨‍🎓 Full academic year scholarship','🔧 Complete vocational training course','💧 Co-fund a community borehole'],
+};
+function selAmt(el, amt) {
+  document.querySelectorAll('.amt-opt').forEach(o => o.classList.remove('sel'));
+  el.classList.add('sel');
+  selAmt_ = amt;
+  document.getElementById('customAmt').value = '';
+  updateNarr(); updateImpact(amt);
+}
+function handleCustom(inp) {
+  document.querySelectorAll('.amt-opt').forEach(o => o.classList.remove('sel'));
+  selAmt_ = inp.value;
+  updateImpact('custom');
+}
+function selProj(el, proj) {
+  document.querySelectorAll('.proj-opt').forEach(o => o.classList.remove('sel'));
+  el.classList.add('sel');
+  selProj_ = proj;
+  updateNarr();
+}
+const projLabels = {general:'General Fund',education:'Education',water:'Clean Water',youth:'Youth Empowerment',health:'Healthcare',food:'Food Security'};
+function updateNarr() {
+  const name = document.getElementById('donorNameInput')?.value?.trim();
+  const narr = name ? `${name} — ${projLabels[selProj_]}` : `Donation — ${projLabels[selProj_]}`;
+  const el = document.getElementById('narrPreview');
+  if (el) el.textContent = narr;
+  const lbl = document.getElementById('selAmtLabel');
+  if (lbl) lbl.textContent = Number(selAmt_||1000).toLocaleString();
+}
+function updateImpact(amt) {
+  const items = impactMap[amt]||['🌍 Support our general fund','📊 Track your impact live','❤️ Change a life today'];
+  const el = document.getElementById('impactItems');
+  if (el) el.innerHTML = items.map(i=>`<div class="ic-item">${i}</div>`).join('');
+  const lbl = document.getElementById('selAmtLabel');
+  if (lbl) lbl.textContent = Number(amt||1000).toLocaleString();
+}
+
+// ── PROJECT FILTER ──
+function filterProj(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('#projGrid .proj-card').forEach(c => {
+    c.style.display = (cat==='all'||c.dataset.cat===cat) ? 'block' : 'none';
+  });
+}
+
+// ── FORMS ──
+async function submitInvolved() {
+  const name = document.getElementById('inv-name')?.value?.trim();
+  const email = document.getElementById('inv-email')?.value?.trim();
+  const msg = document.getElementById('inv-msg')?.value?.trim();
+  if (!name||!email||!msg) { toast('⚠️ Please fill all required fields.'); return; }
+  try {
+    await fetch('/api/contact', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,subject:'Get Involved',message:msg})});
+    toast('✅ Message sent! We\'ll be in touch within 48 hours.');
+    ['inv-name','inv-email','inv-msg'].forEach(id => { const el = document.getElementById(id); if(el) el.value=''; });
+  } catch(e) { toast('⚠️ Something went wrong. Please email us directly.'); }
+}
+
+async function subscribeNl() {
+  const email = document.getElementById('nlEmail')?.value?.trim();
+  if (!email) { toast('⚠️ Please enter your email.'); return; }
+  try {
+    await fetch('/api/newsletter',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});
+    toast('✅ Subscribed! Welcome to Touching Life.');
+    const el = document.getElementById('nlEmail'); if(el) el.value='';
+  } catch(e) { toast('⚠️ Something went wrong. Try again.'); }
+}
+
+function shareNow() {
+  if (navigator.share) { navigator.share({title:'Touching Life Initiative',text:"Nigeria's most transparent NGO",url:location.href}); }
+  else { navigator.clipboard.writeText(location.origin).then(()=>toast('✅ Link copied! Share with your network.')); }
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', () => {
+  injectFooters();
+  // Route from hash
+  const hash = location.hash.slice(1);
+  if (PAGES.includes(hash)) { go(hash); }
+  else { go('home'); history.replaceState({page:'home'},'','#home'); }
+  // Refresh tx every 2 mins on transparency page
+  setInterval(() => { if(current==='transparency') loadTx(); }, 120000);
+  setInterval(() => { if(current==='home') { loadFunds(); loadTxPreview(); } }, 120000);
+});
+</script>
+</body>
+</html>
